@@ -20,12 +20,16 @@ export function generateWeeklyDates(startDate, weeks) {
 
 const TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 
+// Vietnam is UTC+7 all year. Shift the instant and read it with UTC getters, so the machine's time zone never matters.
+const VIETNAM_OFFSET_MS = 7 * 60 * 60 * 1000;
+
 export function getCurrentLocalDateTime(now = new Date()) {
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  const hours = String(now.getHours()).padStart(2, '0');
-  const minutes = String(now.getMinutes()).padStart(2, '0');
+  const vietnamNow = new Date(now.getTime() + VIETNAM_OFFSET_MS);
+  const year = vietnamNow.getUTCFullYear();
+  const month = String(vietnamNow.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(vietnamNow.getUTCDate()).padStart(2, '0');
+  const hours = String(vietnamNow.getUTCHours()).padStart(2, '0');
+  const minutes = String(vietnamNow.getUTCMinutes()).padStart(2, '0');
   return {
     date: `${year}-${month}-${day}`,
     time: `${hours}:${minutes}`,
