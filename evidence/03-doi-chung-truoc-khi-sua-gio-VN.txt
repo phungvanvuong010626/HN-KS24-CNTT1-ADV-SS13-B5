@@ -1,0 +1,8 @@
+$ TZ=Asia/Ho_Chi_Minh npm run server   (cổng 5216, CSDL tạm)
+Giờ máy chủ thấy: Wed Dec 30 2026 09:32:48 GMT+0700 (Indochina Time)
+Bay gio (UTC):       2026-12-30T02:32:48.424Z
+Bay gio (Viet Nam):  2026-12-30T09:32
+Dat lich da ket thuc: {"roomId":1,"owner":"Nam","title":"Lich da hop xong","date":"2026-12-30","startTime":"08:02","endTime":"09:02"}
+POST -> 201
+PATCH /4/reschedule -> 409 {"error":"Không thể đổi giờ lịch đã bắt đầu hoặc đã qua"}
+PATCH /4/cancel -> 409 {"error":"Không thể hủy lịch đã bắt đầu hoặc đã qua"}

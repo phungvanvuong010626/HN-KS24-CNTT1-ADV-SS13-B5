@@ -1,0 +1,8 @@
+$ TZ=UTC npm run server   (cổng 5215, CSDL tạm)
+Giờ máy chủ thấy: Wed Dec 30 2026 02:32:47 GMT+0000 (Coordinated Universal Time)
+Bay gio (UTC):       2026-12-30T02:32:48.370Z
+Bay gio (Viet Nam):  2026-12-30T09:32
+Dat lich da ket thuc: {"roomId":1,"owner":"Nam","title":"Lich da hop xong","date":"2026-12-30","startTime":"08:02","endTime":"09:02"}
+POST -> 201
+PATCH /4/reschedule -> 200 {"ok":true,"id":4,"startTime":"23:00","endTime":"23:30"}
+PATCH /4/cancel -> 200 {"ok":true,"id":4,"status":"cancelled","cancelledIds":[4]}
