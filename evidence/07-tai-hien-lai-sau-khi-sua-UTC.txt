@@ -1,0 +1,8 @@
+$ TZ=UTC PORT=5217 DB_PATH=<tệp tạm> node server/index.js
+$ node evidence/tai-hien.mjs 5217
+Bay gio (UTC):       2026-12-30T02:33:23.569Z
+Bay gio (Viet Nam):  2026-12-30T09:33
+Dat lich da ket thuc: {"roomId":1,"owner":"Nam","title":"Lich da hop xong","date":"2026-12-30","startTime":"08:03","endTime":"09:03"}
+POST -> 201
+PATCH /4/reschedule -> 409 {"error":"Không thể đổi giờ lịch đã bắt đầu hoặc đã qua"}
+PATCH /4/cancel -> 409 {"error":"Không thể hủy lịch đã bắt đầu hoặc đã qua"}

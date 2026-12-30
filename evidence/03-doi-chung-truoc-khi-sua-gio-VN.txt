@@ -1,4 +1,5 @@
-$ TZ=Asia/Ho_Chi_Minh npm run server   (cổng 5216, CSDL tạm)
+$ TZ=Asia/Ho_Chi_Minh PORT=5216 DB_PATH=<tệp tạm> node server/index.js
+$ node evidence/tai-hien.mjs 5216
 Giờ máy chủ thấy: Wed Dec 30 2026 09:32:48 GMT+0700 (Indochina Time)
 Bay gio (UTC):       2026-12-30T02:32:48.424Z
 Bay gio (Viet Nam):  2026-12-30T09:32
