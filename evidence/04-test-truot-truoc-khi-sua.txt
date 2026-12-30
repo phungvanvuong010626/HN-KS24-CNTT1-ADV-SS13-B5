@@ -1,0 +1,351 @@
+$ npm test   (trước khi sửa)
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: Booking API
+    # Subtest: creates a single booking and reflects it in bookings and room availability
+    ok 1 - creates a single booking and reflects it in bookings and room availability
+      ---
+      duration_ms: 45.8272
+      type: 'test'
+      ...
+    # Subtest: rejects invalid booking payloads with 400
+    ok 2 - rejects invalid booking payloads with 400
+      ---
+      duration_ms: 30.1979
+      type: 'test'
+      ...
+    # Subtest: rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+    ok 3 - rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+      ---
+      duration_ms: 60.8214
+      type: 'test'
+      ...
+    # Subtest: handles weekly recurring bookings, validation, and partial conflicts
+    ok 4 - handles weekly recurring bookings, validation, and partial conflicts
+      ---
+      duration_ms: 42.8011
+      type: 'test'
+      ...
+    # Subtest: cancels a booking by status and frees the slot for re-booking
+    ok 5 - cancels a booking by status and frees the slot for re-booking
+      ---
+      duration_ms: 42.0263
+      type: 'test'
+      ...
+    # Subtest: cancels following occurrences in a weekly series
+    ok 6 - cancels following occurrences in a weekly series
+      ---
+      duration_ms: 29.0696
+      type: 'test'
+      ...
+    # Subtest: returns 404 when cancelling a non-existent booking
+    ok 7 - returns 404 when cancelling a non-existent booking
+      ---
+      duration_ms: 4.3331
+      type: 'test'
+      ...
+    # Subtest: (1) allows cancelling a booking that starts in the future
+    ok 8 - (1) allows cancelling a booking that starts in the future
+      ---
+      duration_ms: 32.8657
+      type: 'test'
+      ...
+    # Subtest: (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+    ok 9 - (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+      ---
+      duration_ms: 38.7173
+      type: 'test'
+      ...
+    # Subtest: (3) cancelling following occurrences only cancels unstarted occurrences
+    ok 10 - (3) cancelling following occurrences only cancels unstarted occurrences
+      ---
+      duration_ms: 29.1398
+      type: 'test'
+      ...
+    # Subtest: returns 404 when rescheduling a non-existent booking
+    ok 11 - returns 404 when rescheduling a non-existent booking
+      ---
+      duration_ms: 3.0295
+      type: 'test'
+      ...
+    # Subtest: rejects invalid time ranges when rescheduling with 400
+    ok 12 - rejects invalid time ranges when rescheduling with 400
+      ---
+      duration_ms: 23.1357
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a cancelled booking with 409 and keeps original times
+    ok 13 - rejects rescheduling a cancelled booking with 409 and keeps original times
+      ---
+      duration_ms: 34.2947
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a past or ongoing booking with 409 and keeps original times
+    ok 14 - rejects rescheduling a past or ongoing booking with 409 and keeps original times
+      ---
+      duration_ms: 40.0615
+      type: 'test'
+      ...
+    1..14
+ok 1 - Booking API
+  ---
+  duration_ms: 952.3712
+  type: 'suite'
+  ...
+# Subtest: date helpers
+    # Subtest: formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+    ok 1 - formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+      ---
+      duration_ms: 5.6725
+      type: 'test'
+      ...
+    # Subtest: formatDateVN handles empty or non-ISO values gracefully
+    ok 2 - formatDateVN handles empty or non-ISO values gracefully
+      ---
+      duration_ms: 0.465
+      type: 'test'
+      ...
+    # Subtest: addDaysISO adds days across month and year boundaries
+    ok 3 - addDaysISO adds days across month and year boundaries
+      ---
+      duration_ms: 5.1364
+      type: 'test'
+      ...
+    # Subtest: generateWeeklyDates returns weekly ISO dates for the given week count
+    ok 4 - generateWeeklyDates returns weekly ISO dates for the given week count
+      ---
+      duration_ms: 3.6669
+      type: 'test'
+      ...
+    # Subtest: isBookingNotStarted checks future date and same-day start time
+    ok 5 - isBookingNotStarted checks future date and same-day start time
+      ---
+      duration_ms: 0.5639
+      type: 'test'
+      ...
+    # Subtest: isValidTimeRange validates HH:MM format and endTime > startTime
+    ok 6 - isValidTimeRange validates HH:MM format and endTime > startTime
+      ---
+      duration_ms: 0.5881
+      type: 'test'
+      ...
+    1..6
+ok 2 - date helpers
+  ---
+  duration_ms: 22.1511
+  type: 'suite'
+  ...
+# Subtest: Booking API safety
+    # Subtest: answers 400 and stays alive on broken JSON
+    ok 1 - answers 400 and stays alive on broken JSON
+      ---
+      duration_ms: 48.0883
+      type: 'test'
+      ...
+    # Subtest: rejects a title made of spaces only
+    ok 2 - rejects a title made of spaces only
+      ---
+      duration_ms: 7.9057
+      type: 'test'
+      ...
+    # Subtest: rejects a date that does not exist
+    ok 3 - rejects a date that does not exist
+      ---
+      duration_ms: 8.2082
+      type: 'test'
+      ...
+    # Subtest: rejects a room that does not exist
+    ok 4 - rejects a room that does not exist
+      ---
+      duration_ms: 5.5683
+      type: 'test'
+      ...
+    # Subtest: moves a booking to a free time
+    ok 5 - moves a booking to a free time
+      ---
+      duration_ms: 37.5587
+      type: 'test'
+      ...
+    # Subtest: refuses to move a booking onto another one
+    ok 6 - refuses to move a booking onto another one
+      ---
+      duration_ms: 37.983
+      type: 'test'
+      ...
+    1..6
+ok 3 - Booking API safety
+  ---
+  duration_ms: 651.4211
+  type: 'suite'
+  ...
+# Subtest: Vietnam time on any server time zone
+    # Subtest: reads the current time as Vietnam time when the machine is in UTC
+    not ok 1 - reads the current time as Vietnam time when the machine is in UTC
+      ---
+      duration_ms: 15.6931
+      type: 'test'
+      location: 'D:\\ADV\\SS13\\homework-session-13-bank\\ex05\\app\\tests\\timezone.test.js:17:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            date: '2026-12-11',
+        +   time: '03:30'
+        -   time: '10:30'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        date: '2026-12-11'
+        time: '10:30'
+      actual:
+        date: '2026-12-11'
+        time: '03:30'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV/SS13/homework-session-13-bank/ex05/app/tests/timezone.test.js:22:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:483:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:451:29)
+        node:internal/per_context/primordials:483:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: reads the current time as Vietnam time when the machine is in Asia/Ho_Chi_Minh
+    ok 2 - reads the current time as Vietnam time when the machine is in Asia/Ho_Chi_Minh
+      ---
+      duration_ms: 0.854
+      type: 'test'
+      ...
+    # Subtest: reads the current time as Vietnam time when the machine is in America/New_York
+    not ok 3 - reads the current time as Vietnam time when the machine is in America/New_York
+      ---
+      duration_ms: 1.7255
+      type: 'test'
+      location: 'D:\\ADV\\SS13\\homework-session-13-bank\\ex05\\app\\tests\\timezone.test.js:17:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   date: '2026-12-10',
+        +   time: '22:30'
+        -   date: '2026-12-11',
+        -   time: '10:30'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        date: '2026-12-11'
+        time: '10:30'
+      actual:
+        date: '2026-12-10'
+        time: '22:30'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV/SS13/homework-session-13-bank/ex05/app/tests/timezone.test.js:22:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: reads the current time as Vietnam time when the machine is in Pacific/Auckland
+    not ok 4 - reads the current time as Vietnam time when the machine is in Pacific/Auckland
+      ---
+      duration_ms: 1.4766
+      type: 'test'
+      location: 'D:\\ADV\\SS13\\homework-session-13-bank\\ex05\\app\\tests\\timezone.test.js:17:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+            date: '2026-12-11',
+        +   time: '16:30'
+        -   time: '10:30'
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        date: '2026-12-11'
+        time: '10:30'
+      actual:
+        date: '2026-12-11'
+        time: '16:30'
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV/SS13/homework-session-13-bank/ex05/app/tests/timezone.test.js:22:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: refuses to cancel or move a started booking when the server runs in UTC
+    not ok 5 - refuses to cancel or move a started booking when the server runs in UTC
+      ---
+      duration_ms: 570.666
+      type: 'test'
+      location: 'D:\\ADV\\SS13\\homework-session-13-bank\\ex05\\app\\tests\\timezone.test.js:32:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          {
+        +   cancelled: 200,
+        +   moved: 200
+        -   cancelled: 409,
+        -   moved: 409
+          }
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        moved: 409
+        cancelled: 409
+      actual:
+        moved: 200
+        cancelled: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV/SS13/homework-session-13-bank/ex05/app/tests/timezone.test.js:48:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..5
+not ok 4 - Vietnam time on any server time zone
+  ---
+  duration_ms: 595.8338
+  type: 'suite'
+  location: 'D:\\ADV\\SS13\\homework-session-13-bank\\ex05\\app\\tests\\timezone.test.js:15:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 31
+# suites 4
+# pass 27
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1265.4839
